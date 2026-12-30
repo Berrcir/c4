@@ -1,17 +1,13 @@
 name: CD
 on:
     push:
-    workflow_dispatch:
-    workflow_run:
-        workflows: [CI]
-        types: [completed]
         branches: [master]
+    workflow_dispatch:
 
 jobs:
     build:
         name: Build
         runs-on: ubuntu-latest
-        if: ${{ github.event.workflow_run.conclusion == 'success' }}
 
         steps:
           - uses: actions/checkout@v4
@@ -20,10 +16,7 @@ jobs:
           - uses: seanmiddleditch/gha-setup-ninja@master
 
           - name: Setup
-            run: emcmake
-                cmake
-                -G Ninja
-                --preset wasm
+            run: emcmake cmake -G Ninja --preset wasm
 
           - name: Build WASM
             run: cmake --build --preset wasm
