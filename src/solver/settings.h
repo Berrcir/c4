@@ -8,7 +8,7 @@
 
 // The shape of the board.
 inline constexpr int BOARD_WIDTH = 7;
-inline constexpr int BOARD_HEIGHT = 6;
+inline constexpr int BOARD_HEIGHT = 7;
 
 // Enable/disable strong solutions:
 //   * Weak solution: Will find if either player can force a win or if the game will be a draw after
